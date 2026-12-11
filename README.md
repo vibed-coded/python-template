@@ -41,6 +41,11 @@ Keyword fields appear under `fields`. An exception passed as `error` (or capture
 with `logger.exception(...)`) appears under `error` with its type, message, and
 traceback when available.
 
+The root app assigns each request a UUID and logs its method and path. Every log
+written with `get_logger()` while handling that request automatically includes
+`fields.request_id`. Routers and services don't need to pass the ID around. Use
+the `X-Request-ID` response header to find the matching logs.
+
 ## Layout
 
 ```
