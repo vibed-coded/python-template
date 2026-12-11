@@ -16,13 +16,35 @@ uv run ruff check .
 uv run pytest
 ```
 
+## Logging
+
+Use the core logger with keyword fields. `uv run app` writes one JSON record per
+line to stderr at `INFO` and above, including the caller's file, function, and
+line number.
+
+```python
+from app.domains.core.logger import get_logger
+
+logger = get_logger(__name__)
+logger.info("Job started", job_id=42, tags=["batch", "daily"])
+
+try:
+    int("invalid")
+except ValueError as exc:
+    logger.error("Invalid job ID", error=exc, job_id="invalid")
+```
+
+Keyword fields appear under `fields`. An exception passed as `error` (or captured
+with `logger.exception(...)`) appears under `error` with its type, message, and
+traceback when available.
+
 ## Layout
 
 ```
 src/app/
   main.py              # app factory, /health; register domain routers here
   domains/
-    core/              # Entity, ValueObject, domain errors used by all domains
+    core/              # Entity, ValueObject, domain errors, structured logging
     <domain>/          # one package per bounded context, e.g. billing/
       domain/          # entities, value objects, repository protocols (no I/O)
       application/     # use cases / services
