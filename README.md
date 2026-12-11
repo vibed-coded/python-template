@@ -9,6 +9,9 @@ uv sync
 uv run app            # http://localhost:8000, docs at /docs
 ```
 
+Try the example domain: `curl http://localhost:8000/greetings/Ada` returns
+`{"greeting":"Hello, Ada!"}`.
+
 ## Check
 
 ```sh
@@ -45,7 +48,8 @@ src/app/
   main.py              # app factory, /health; register domain routers here
   domains/
     core/              # Entity, ValueObject, domain errors, structured logging
-    <domain>/          # one package per bounded context, e.g. billing/
+    greetings/         # example domain: service.py and router.py
+    <domain>/          # split larger domains into layers as needed
       domain/          # entities, value objects, repository protocols (no I/O)
       application/     # use cases / services
       infrastructure/  # repository adapters, external clients
