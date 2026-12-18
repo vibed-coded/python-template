@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check:
-    name: Lint and test
+    name: Lint, test, and report
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -21,7 +21,16 @@ jobs:
         with:
           version: "0.11.7"
       - run: uv sync --locked
-      - run: make check
+      - run: make -k lint report
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: test-reports
+          path: |
+            reports/junit.xml
+            reports/coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
 
   container:
     name: Build container image

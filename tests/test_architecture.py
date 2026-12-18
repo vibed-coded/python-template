@@ -1,4 +1,4 @@
-"""Enforce the layout and dependency rules in AGENT.md."""
+"""Enforce the layout and dependency rules in AGENTS.md."""
 
 import ast
 from collections.abc import Iterator
@@ -56,15 +56,15 @@ def test_import_scanner_resolves_relative_and_aliased_imports(tmp_path: Path) ->
     assert not under("app.domains.examples.service", "app.domains.example")
 
 
-def test_domains_have_guides_and_feature_layers() -> None:
-    required = [DOMAINS / "core" / "AGENT.md"]
+def test_repository_and_domains_have_guides_and_feature_layers() -> None:
+    required = [ROOT / "AGENTS.md", DOMAINS / "core" / "AGENTS.md"]
     required.extend(
         domain / name
         for domain in FEATURE_DOMAINS
-        for name in ("AGENT.md", "controller.py", "service.py")
+        for name in ("AGENTS.md", "controller.py", "service.py")
     )
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
-    assert not missing, "Missing domain files:\n" + "\n".join(missing)
+    assert not missing, "Missing architecture files:\n" + "\n".join(missing)
 
 
 def test_domain_import_boundaries() -> None:
