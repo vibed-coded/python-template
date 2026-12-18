@@ -12,6 +12,32 @@ make run              # http://localhost:8000, docs at /docs
 Try the example domain: `curl http://localhost:8000/greetings/Ada` returns
 `{"greeting":"Hello, Ada!"}`.
 
+### Run with Docker
+
+```sh
+docker build -t python-template .
+docker run --rm -p 127.0.0.1:8000:8000 python-template
+```
+
+The image uses Python 3.12 slim and runs as a non-root user with only runtime
+dependencies.
+
+## Health probes
+
+Try either probe against the local app or the running container:
+
+```sh
+curl -fsS http://127.0.0.1:8000/healthz  # liveness:  {"status":"ok"}
+curl -fsS http://127.0.0.1:8000/readyz   # readiness: {"status":"ready"}
+```
+
+Liveness tells an orchestrator whether the process is responding. Readiness
+controls whether the service should receive traffic. This template has no
+readiness dependencies, so `/readyz` returns HTTP 200 once the app is serving.
+If you add a condition that makes the service temporarily unable to handle
+traffic, return HTTP 503 from `/readyz` until it clears. Keep `/healthz`
+independent of external dependencies.
+
 ## Check
 
 ```sh
@@ -22,6 +48,9 @@ make test             # pytest only
 
 Pytest includes architecture checks for domain layout, imports, and router registration.
 The import checks examine static Python imports, not dynamic imports.
+
+GitHub Actions runs `make check` and builds the Docker image on pull requests
+and pushes to `main`. It does not start or publish the image.
 
 ## Logging
 

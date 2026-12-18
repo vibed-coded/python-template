@@ -1,0 +1,10 @@
+# Only send files needed to build the application package.
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*
