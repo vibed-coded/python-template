@@ -20,6 +20,9 @@ make lint             # Ruff only
 make test             # pytest only
 ```
 
+Pytest includes architecture checks for domain layout, imports, and router registration.
+The import checks examine static Python imports, not dynamic imports.
+
 ## Logging
 
 Use the core logger with keyword fields. `make run` writes one JSON record per
