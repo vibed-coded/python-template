@@ -4,7 +4,7 @@ from uuid import UUID
 
 import pytest
 from fastapi import BackgroundTasks
-from httpx import ASGITransport, AsyncClient
+from httpx2 import ASGITransport, AsyncClient
 
 from app.domains.core.logger import JsonFormatter, get_logger
 from app.main import create_app

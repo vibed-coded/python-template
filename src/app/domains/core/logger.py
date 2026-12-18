@@ -6,6 +6,8 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 
+from opentelemetry.trace import get_current_span
+
 _request_id: ContextVar[str | None] = ContextVar("request_id", default=None)
 
 
@@ -30,6 +32,10 @@ class StructuredLogger(logging.LoggerAdapter):
             options["exc_info"] = kwargs.pop("error")
         if (request_id := _request_id.get()) is not None:
             kwargs["request_id"] = request_id
+        span_context = get_current_span().get_span_context()
+        if span_context.is_valid:
+            kwargs["trace_id"] = f"{span_context.trace_id:032x}"
+            kwargs["span_id"] = f"{span_context.span_id:016x}"
         options["extra"] = {"structured_fields": kwargs}
         return msg, options
 
