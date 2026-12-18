@@ -18,3 +18,19 @@
 1. Read the issue and its acceptance criteria (`gh issue view <number>`). Check `git status --short`, preserve unrelated changes, and edit only what the issue needs.
 2. Use the [README bootstrap](README.md#new-repository-setup) for a fresh checkout. Add or update focused tests for behavior changes, then run `make check`. For HTTP changes, also start the service with `make run` and exercise the affected endpoint.
 3. Link the issue in the handoff or PR (`Closes #<number>` if the PR resolves it). Summarize what changed, which checks passed or were not run, and any blockers. Leave unrelated fixes out of the patch; link an existing follow-up issue or, if authorized, file one with the impact and a suggested next step.
+
+## Completion rubric
+
+Apply the relevant rows to each task. Do not weaken a row's evidence to make work appear complete; explain missing evidence and remaining risk in the handoff.
+
+| Area | Ready to hand off | Not ready |
+| --- | --- | --- |
+| Scope | Acceptance criteria are met; unrelated changes are preserved. | Behavior is incomplete, or unrelated changes are included without explanation. |
+| Architecture | Domain guides and import boundaries are followed, or a deviation is explicitly justified. | HTTP, business logic, or domain ownership is mixed contrary to the guides. |
+| Correctness | Focused tests cover changed behavior; relevant failures are resolved or clearly reported. | Changed behavior is untested, or tests were weakened to make the change pass. |
+| Verification | `make check` passes; changed HTTP endpoints are exercised. Unrun checks are named with a reason. | Failures or skipped verification are hidden, or the handoff claims unrun checks passed. |
+| Performance | Changes that may materially affect CPU, memory, I/O, or latency include a representative baseline/patch comparison and report the workload, metric, results, and tradeoffs. | Performance-sensitive changes have unexamined costs, or a single profile timing is presented as proof of improvement. |
+| Operations | Configuration, logs, failure behavior, and artifacts are documented where relevant; secrets stay out of the repository and reports. | Environment assumptions are hidden, or logs/artifacts expose sensitive data. |
+| Handoff | The issue is linked; changes, evidence, tradeoffs, and remaining risks are concise and reproducible. | The reviewer must rediscover what changed or which checks actually ran. |
+
+For performance-sensitive work, compare the base revision and patch using the same inputs and environment. Use repeated **unprofiled** measurements for timing; use [profiling](docs/PROFILING.md) to identify CPU hot spots and call counts, not to prove latency improvements. Choose metrics and tools appropriate to the change; the example profile excludes HTTP and log output. If a representative comparison is not feasible, explain why and report the unmeasured risk.
