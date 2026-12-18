@@ -17,7 +17,8 @@
 
 1. Read the issue and its acceptance criteria (`gh issue view <number>`). Check `git status --short`, preserve unrelated changes, and edit only what the issue needs.
 2. Use the [README bootstrap](README.md#new-repository-setup) for a fresh checkout. Add or update focused tests for behavior changes, then run `make check`. For HTTP changes, also start the service with `make run` and exercise the affected endpoint.
-3. Link the issue in the handoff or PR (`Closes #<number>` if the PR resolves it). Summarize what changed, which checks passed or were not run, and any blockers. Leave unrelated fixes out of the patch; link an existing follow-up issue or, if authorized, file one with the impact and a suggested next step.
+3. For completed code or documentation changes, commit them on a branch, push it, and open a PR without waiting for a separate request. Do not merge the PR unless asked. If permissions or another blocker prevent this, report it. Preserve unrelated changes.
+4. Link the issue in the handoff or PR (`Closes #<number>` if the PR resolves it). Summarize what changed, which checks passed or were not run, and any blockers. Leave unrelated fixes out of the patch; link an existing follow-up issue or, if authorized, file one with the impact and a suggested next step.
 
 ## Completion rubric
 
