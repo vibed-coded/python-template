@@ -24,6 +24,8 @@ ENV PATH="/opt/venv/bin:$PATH" \
 RUN useradd --uid 10001 --user-group --create-home app
 WORKDIR /app
 COPY --from=build /opt/venv /opt/venv
+COPY alembic.ini ./
+COPY migrations/ ./migrations/
 USER app
 EXPOSE 8000
 CMD ["app"]

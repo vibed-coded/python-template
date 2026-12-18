@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package template.greetings.v1;
+
+service GreetingService {
+  rpc Greet (GreetRequest) returns (GreetReply);
+}
+
+message GreetRequest {
+  string name = 1;
+}
+
+message GreetReply {
+  string greeting = 1;
+}
